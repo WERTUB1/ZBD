@@ -1,17 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
-
-/* =========================
-   1. GLOBAL DESIGN
-========================= */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 
 :root {
-    --background: #0b1422;
-    --surface: #111f32;
-    --surface-light: #192c43;
-    --accent: #78c8f5;
-    --text: #f4f7fb;
-    --muted: #a8b7c9;
-    --line: rgba(255, 255, 255, .10);
+    --bg: #101318;
+    --card: #191f27;
+    --text: #f1f0ec;
+    --muted: #a5abb3;
+    --accent: #b5c9dc;
+    --line: rgba(255, 255, 255, 0.12);
 }
 
 * {
@@ -22,401 +17,405 @@
 }
 
 body {
-    background: var(--background);
+    background: var(--bg);
     color: var(--text);
     font-family: 'DM Sans', sans-serif;
-    line-height: 1.65;
 }
 
 img {
     display: block;
     max-width: 100%;
+    object-fit: cover;
 }
 
-main {
-    width: 100%;
-    overflow: hidden;
+a {
+    color: inherit;
+    text-decoration: none;
 }
 
-section {
-    width: min(1180px, 90%);
-    margin: auto;
-    padding: 65px 0;
-    scroll-margin-top: 85px;
-}
-
-h1,
-h2,
-h3 {
-    font-family: 'Manrope', sans-serif;
-    line-height: 1.2;
-}
-
-h1 {
-    font-size: clamp(40px, 5.5vw, 72px);
-    font-weight: 800;
-    letter-spacing: -2.5px;
-}
-
-h2 {
-    font-size: clamp(28px, 3.5vw, 42px);
-    font-weight: 800;
-    letter-spacing: -1.5px;
-    margin-bottom: 20px;
-}
-
-h3 {
-    font-size: 21px;
-    margin: 15px 0 10px;
-}
-
-p {
-    color: var(--muted);
-    font-size: 15px;
-    margin-bottom: 13px;
-}
-
-/* =========================
-   2. NAVIGATION
-========================= */
+/* HEADER */
 
 header {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    padding: 18px 5%;
-    background: rgba(11, 20, 34, .94);
-    backdrop-filter: blur(18px);
+    padding: 0 7%;
     border-bottom: 1px solid var(--line);
+    background: #101318;
 }
 
 header nav ul {
-    list-style: none;
+    min-height: 85px;
     display: flex;
     justify-content: center;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 25px;
+    gap: 35px;
+    list-style: none;
 }
 
 header nav a {
-    font-size: 13px;
-    font-weight: 600;
     color: var(--muted);
-    transition: .25s;
+    font-size: 13px;
+    transition: 0.3s;
 }
 
 header nav a:hover {
     color: var(--accent);
 }
 
-/* =========================
-   3. HERO SECTION
-========================= */
+/* TITLE */
 
 #title {
-    width: 100%;
-    min-height: 470px;
-    padding: 90px 8%;
+    min-height: 600px;
     display: flex;
     align-items: center;
-    justify-content: flex-start;
+    padding: 100px 10%;
     background:
-        radial-gradient(ellipse at 85% 30%,
-            rgba(120, 200, 245, .16),
-            transparent 45%),
-        linear-gradient(120deg, #101f33, #0b1422);
-    border-bottom: 1px solid var(--line);
-    position: relative;
+        linear-gradient(90deg, rgba(16, 19, 24, .96), rgba(16, 19, 24, .35)),
+        url("1photo.jpg") center/cover no-repeat;
 }
 
 #title h1 {
     max-width: 850px;
-    position: relative;
-    z-index: 1;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 7vw, 85px);
+    line-height: 1.15;
+    font-weight: 500;
 }
 
-#title h1::first-line {
-    color: var(--accent);
+/* GENERAL */
+
+main>section:not(#title) {
+    padding: 100px 10%;
 }
 
-/* =========================
-   4. INTRODUCTION
-========================= */
+section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 4vw, 52px);
+    font-weight: 500;
+    line-height: 1.2;
+    margin-bottom: 30px;
+}
+
+section p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+/* TEST */
 
 #test {
+    background: var(--card);
     display: grid;
-    grid-template-columns: 1.1fr .9fr;
-    gap: 12px 45px;
+    grid-template-columns: 1fr 0.9fr;
+    gap: 30px 65px;
     align-items: center;
 }
 
 #test h2 {
     grid-column: 1 / -1;
-    color: var(--accent);
     max-width: 800px;
 }
 
 #test p {
-    grid-column: 1;
-    max-width: 560px;
+    max-width: 600px;
 }
 
 #test img {
     grid-column: 2;
-    grid-row: 2 / span 2;
+    grid-row: 2 / 4;
     width: 100%;
-    height: 320px;
-    object-fit: cover;
-    border-radius: 5px;
-    border: 1px solid var(--line);
+    height: 390px;
+    border-radius: 3px;
+    filter: grayscale(20%);
 }
 
-/* =========================
-   5. ABOUT JOHN HOLLAND
-========================= */
+/* JOHN HOLLAND */
 
 #types {
-    width: 100%;
-    padding: 55px max(5%, calc((100% - 1060px)/2));
-    background: var(--surface);
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 0.9fr 1fr;
+    gap: 20px 70px;
+    align-items: center;
 }
 
-#types h2 {
-    color: var(--accent);
-}
-
+#types h2,
 #types p {
-    max-width: 950px;
+    grid-column: 2;
 }
 
 #types img {
+    grid-column: 1;
+    grid-row: 1 / 5;
     width: 100%;
-    height: 290px;
-    object-fit: cover;
-    object-position: center;
-    margin-top: 25px;
-    border-radius: 5px;
+    height: 520px;
+    filter: grayscale(20%);
 }
 
-/* =========================
-   6. SIX PERSONALITY TYPES
-========================= */
+/* SIX TYPES */
 
-#careers h2 {
-    color: var(--accent);
-    max-width: 700px;
+#careers {
+    background: var(--card);
+}
+
+#careers>h2 {
+    margin-bottom: 55px;
 }
 
 #careers ul {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
     list-style: none;
-    margin-top: 30px;
 }
 
 #careers li {
-    background: var(--surface);
+    background: var(--bg);
     border: 1px solid var(--line);
-    padding-bottom: 17px;
-    border-radius: 5px;
     overflow: hidden;
-    transition: .3s ease;
+    padding-bottom: 25px;
+    transition: .3s;
 }
 
 #careers li:hover {
     transform: translateY(-5px);
     border-color: var(--accent);
-    background: var(--surface-light);
 }
 
 #careers li img {
     width: 100%;
-    height: 180px;
-    object-fit: cover;
+    height: 280px;
+    filter: grayscale(20%);
+    transition: .4s;
+}
+
+#careers li:hover img {
+    filter: grayscale(0%);
 }
 
 #careers li h3 {
-    color: var(--accent);
-    margin: 18px 17px 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: 500;
+    padding: 25px 25px 10px;
 }
 
 #careers li p {
-    margin: 0 17px 12px;
-    font-size: 13px;
+    padding: 0 25px;
+    font-size: 14px;
 }
 
-/* =========================
-   7. CHOOSING A PROFESSION
-========================= */
+/* CHOOSE PROFESSION */
 
 #Where {
+    padding: 0 !important;
+    display: block;
+}
+
+#Where>section#Where {
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    gap: 65px;
+    align-items: center;
+    padding: 100px 10%;
     width: 100%;
-    padding: 60px max(5%, calc((100% - 1060px)/2));
-    background: #14263b;
+}
+
+.choice-content {
+    min-width: 0;
+}
+
+.section-number {
+    display: block;
+    color: var(--accent);
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 30px;
+}
+
+.choice-content h2 {
+    font-size: 52px;
+    line-height: 1.15;
+    margin-bottom: 25px;
+}
+
+.choice-content>p {
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 40px;
+}
+
+.choice-steps {
     border-top: 1px solid var(--line);
+}
+
+.step {
+    display: flex;
+    gap: 25px;
+    padding: 23px 0;
     border-bottom: 1px solid var(--line);
 }
 
-#Where h2 {
+.step>span {
     color: var(--accent);
-    max-width: 700px;
+    font-size: 13px;
+    letter-spacing: 2px;
 }
 
-#Where p {
-    max-width: 950px;
+.step h3 {
+    font-size: 19px;
+    font-weight: 500;
+    margin-bottom: 8px;
 }
 
-#Where img {
+.step p {
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.choice-image {
     width: 100%;
-    height: 310px;
+    min-width: 0;
+}
+
+.choice-image img {
+    width: 100%;
+    height: 580px;
     object-fit: cover;
-    margin-top: 25px;
-    border-radius: 5px;
+    filter: grayscale(15%);
 }
 
-#Where p:last-of-type {
-    background: rgba(120, 200, 245, .08);
-    border-left: 3px solid var(--accent);
-    padding: 15px 20px;
-    color: var(--text);
+.choice-image span {
+    display: block;
+    text-align: right;
+    color: var(--accent);
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 18px;
 }
 
-/* =========================
-   8. CONCLUSION
-========================= */
+/* CONCLUSION */
 
 #conclusion {
+    background: var(--card);
     text-align: center;
-    padding: 75px 5%;
-    background:
-        radial-gradient(circle at 50% 100%,
-            rgba(51, 126, 170, .25),
-            transparent 65%);
 }
 
 #conclusion h2 {
-    color: var(--accent);
-    font-size: clamp(34px, 4vw, 48px);
+    font-size: 50px;
 }
 
 #conclusion h3 {
-    font-size: 24px;
-    margin-bottom: 20px;
+    font-family: 'Playfair Display', serif;
+    color: var(--accent);
+    font-size: 25px;
+    font-weight: 500;
+    margin-bottom: 30px;
 }
 
 #conclusion p {
-    max-width: 780px;
-    margin: 12px auto;
+    max-width: 850px;
+    margin: 15px auto;
 }
 
-/* =========================
-   9. FOOTER
-========================= */
+/* FOOTER */
 
 footer {
-    background: #070e18;
-    padding: 45px 7% 22px;
+    padding: 60px 10% 30px;
     border-top: 1px solid var(--line);
 }
 
 footer h2 {
-    color: var(--accent);
-    letter-spacing: 5px;
-    margin-bottom: 8px;
+    font-family: 'Playfair Display', serif;
+    font-size: 35px;
+    letter-spacing: 4px;
 }
 
 footer h3 {
-    color: var(--muted);
+    color: var(--accent);
+    font-size: 15px;
     font-weight: 400;
-    font-size: 14px;
-}
-
-footer nav {
-    margin-top: 20px;
+    margin: 15px 0 30px;
 }
 
 footer nav a {
-    color: var(--accent);
     display: inline-block;
-    font-size: 12px;
-    font-weight: 700;
-    margin: 8px 13px;
-    transition: .25s;
-}
-
-footer nav a:hover {
-    color: white;
+    color: var(--accent);
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
 }
 
 footer p {
+    color: var(--muted);
     font-size: 12px;
     margin-top: 12px;
 }
 
-/* =========================
-   10. RESPONSIVE DESIGN
-========================= */
+/* RESPONSIVE */
 
-@media (max-width: 850px) {
+@media (max-width: 800px) {
+    header {
+        padding: 20px 5%;
+    }
 
-    #test {
+    header nav ul {
+        flex-wrap: wrap;
+        gap: 15px 22px;
+    }
+
+    main>section:not(#title) {
+        padding: 70px 7%;
+    }
+
+    #title {
+        min-height: 450px;
+        padding: 70px 7%;
+    }
+
+    #test,
+    #types,
+    #Where>section#Where {
         grid-template-columns: 1fr;
     }
 
-    #test h2,
-    #test p,
+    #test h2 {
+        grid-column: 1;
+    }
+
     #test img {
         grid-column: 1;
         grid-row: auto;
     }
 
-    #careers ul {
-        grid-template-columns: repeat(2, 1fr);
+    #types h2,
+    #types p,
+    #types img {
+        grid-column: 1;
+        grid-row: auto;
     }
 
-    #types {
-        padding: 45px 5%;
-    }
-
-    #Where {
-        padding: 45px 5%;
-    }
-}
-
-@media (max-width: 550px) {
-
-    header nav ul {
-        gap: 12px;
-    }
-
-    header nav a {
-        font-size: 11px;
-    }
-
-    section {
-        padding: 40px 0;
-    }
-
-    #title {
-        min-height: 340px;
-        padding: 55px 6%;
+    #types img {
+        height: 350px;
     }
 
     #careers ul {
         grid-template-columns: 1fr;
     }
 
-    #test img,
-    #types img,
-    #Where img {
-        height: 230px;
+    #Where>section#Where {
+        padding: 70px 7%;
     }
 
-    footer {
-        text-align: center;
+    .choice-image img {
+        height: 400px;
+    }
+
+    .choice-content h2 {
+        font-size: 40px;
+    }
+
+    #conclusion h2 {
+        font-size: 38px;
     }
 }
